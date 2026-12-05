@@ -1,0 +1,64 @@
+﻿@model List<Deber2.Models.Mantenimiento>
+
+@{
+    ViewData["Title"] = "Mantenimientos";
+}
+
+<h1>Registro de mantenimientos</h1>
+
+<a asp-action="Crear" class="btn btn-success mb-3">
+    Nuevo mantenimiento
+</a>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Vehículo</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Kilometraje</th>
+            <th>Estado</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+            <th>Cambiar estado</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+          
+            
+            <tr>
+                <td>@m.Vehiculo?.Placa</td>
+                <td>@m.TipoMantenimiento?.Nombre</td>
+                <td>@(m.Fecha?.ToString("dd/MM/yyyy"))</td>
+                <td>@m.Hora</td>
+                <td>@m.Kilometraje</td>
+                <td>@m.Estado</td>
+                <td>@m.Observaciones</td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@m.Id"
+                       class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Eliminar" asp-route-id="@m.Id"
+                       class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+                <td>
+    <form asp-action="CambiarEstado" method="post">
+        <input type="hidden" name="id" value="@m.Id" />
+
+        <select name="estado" class="form-select form-select-sm"
+                onchange="this.form.submit()">
+            <option value="Pendiente" selected="@(m.Estado == "Pendiente")">Pendiente</option>
+            <option value="En proceso" selected="@(m.Estado == "En proceso")">En proceso</option>
+            <option value="Finalizado" selected="@(m.Estado == "Finalizado")">Finalizado</option>
+            <option value="Cancelado" selected="@(m.Estado == "Cancelado")">Cancelado</option>
+        </select>
+    </form>
+</td>
+            </tr>
+             
+        }
+    </tbody>
+</table>

@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+**/.vs/
+
+# Archivos compilados
+**/bin/
+**/obj/
+
+# Archivos personales
+*.user
+*.suo
+
+# Copias de respaldo
+Deber2.Copia/
+Copia.Deber2.zip
+*.zip
